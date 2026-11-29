@@ -23,19 +23,34 @@ export function normalize(data) {
   return output;
 }
 
-// Keep the abort timer alive through both HTTP calls AND the response body.
-export async function callModel(env, input) {
+// Retry only transient model-connection failures, before any D1 write.
+const RETRY_DELAYS_MS = [5000, 10000, 15000, 20000, 10000];
+const MODEL_DEADLINE_MS = 120000;
+const ATTEMPT_TIMEOUT_MS = 20000;
+
+class TemporaryModelError extends Error {}
+
+function checkModelStatus(response) {
+  if (response.ok) return;
+  const message = `Model returned HTTP ${response.status}.`;
+  if ([408, 429, 502, 503, 504].includes(response.status)) throw new TemporaryModelError(message);
+  throw new Error(message);
+}
+
+// One attempt covers the Gradio ticket, event stream and complete response.
+async function callModelOnce(env, input, timeoutMs) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 120000);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let reader;
   try {
     const base = `${env.MODEL_URL.replace(/\/+$/, "")}/gradio_api/call/${env.MODEL_API_NAME || "predict"}`;
     const started = await fetch(base, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({data: [JSON.stringify(input)]}), signal: controller.signal});
-    if (!started.ok) throw new Error(`Model returned HTTP ${started.status}.`);
+    checkModelStatus(started);
     const {event_id} = await started.json();
     if (typeof event_id !== "string" || !/^[\w-]{1,128}$/.test(event_id)) throw new Error("Model returned an invalid job ticket.");
     const stream = await fetch(`${base}/${event_id}`, {signal: controller.signal});
-    if (!stream.ok || !stream.body) throw new Error(`Model stream returned HTTP ${stream.status}.`);
+    checkModelStatus(stream);
+    if (!stream.body) throw new TemporaryModelError("Model stream was unavailable.");
     reader = stream.body.getReader();
     const decoder = new TextDecoder(); let buffer = ""; let bytes = 0;
     for (;;) {
@@ -59,10 +74,36 @@ export async function callModel(env, input) {
         }
       }
     }
-    throw new Error("Model connection ended without a completed result.");
+    throw new TemporaryModelError("Model connection ended without a completed result.");
+  } catch (error) {
+    if (error instanceof TemporaryModelError) throw error;
+    if (error.name === "AbortError" || error instanceof TypeError) {
+      throw new TemporaryModelError("Model connection was interrupted.");
+    }
+    throw error;
   } finally {
     clearTimeout(timer);
     if (reader) { try { await reader.cancel(); } catch {} }
+  }
+}
+
+// A warm-up can take about a minute. The total deadline and attempts are capped;
+// retries never repeat the database insert, which happens only after success.
+export async function callModel(env, input, options = {}) {
+  const sleep = options.sleep || (ms => new Promise(resolve => setTimeout(resolve, ms)));
+  const now = options.now || (() => Date.now());
+  const deadline = now() + MODEL_DEADLINE_MS;
+  for (let attempt = 0; ; attempt++) {
+    const remaining = deadline - now();
+    if (remaining <= 0) throw new TemporaryModelError("Model warm-up deadline exceeded.");
+    try {
+      return await callModelOnce(env, input, Math.min(ATTEMPT_TIMEOUT_MS, remaining));
+    } catch (error) {
+      if (!(error instanceof TemporaryModelError) || attempt >= RETRY_DELAYS_MS.length) throw error;
+      const wait = Math.min(RETRY_DELAYS_MS[attempt], Math.max(0, deadline - now()));
+      if (wait <= 0) throw error;
+      await sleep(wait);
+    }
   }
 }
 function validResult(result, expectedHash) {
@@ -86,7 +127,10 @@ export async function onRequestPost({request, env}) {
     if (!validResult(result, env.EXPECTED_MODEL_SHA256)) throw new Error("The model response or model version does not match this application.");
   } catch (error) {
     console.error("Model request failed:", error.message);
-    return Response.json({error: "The model did not complete the analysis. Render may be waking up; wait a minute and try again. If this persists, check the model server logs."}, {status: 503});
+    const message = error instanceof TemporaryModelError
+      ? "The model is still unavailable after several attempts. Please try again later."
+      : "The model could not complete this analysis. Please try again later.";
+    return Response.json({error: message}, {status: 503});
   }
   const id = crypto.randomUUID(); const createdAt = new Date().toISOString();
   try {

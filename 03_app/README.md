@@ -10,7 +10,7 @@ Create an individual account, log in with an existing account, or select team ac
 
 Select a historical apartment example or enter 24 apartment-level features; choose improvement goals and evaluate it. The app displays a reconstruction-error score, threshold, error contributions and up to five reference matches. The fixed question buttons explain the results. The labels “Market Ready” and “Need Renovation” are model-based group labels, not verified market or renovation assessments; illustrative bubble diagrams are not actual floor plans.
 
-If Render has gone to sleep, the first request can take time or fail; wait a minute and retry. On 19 November the live request succeeded after the server was restarted.
+If Render is waking up, the website displays a waiting message and automatically retries temporary connection failures. It attempts the model call at most six times within a 120-second deadline. If it still cannot complete the analysis, the website displays an error; database writes are not retried.
 
 ## Architecture and privacy
 
