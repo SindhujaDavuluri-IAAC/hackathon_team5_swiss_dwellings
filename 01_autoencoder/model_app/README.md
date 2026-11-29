@@ -9,14 +9,14 @@ tags:
 - swiss-dwellings
 ---
 
-# Swiss Dwellings: autoencoder anomaly detector
+# Swiss Dwellings: autoencoder anomaly detector and twin finder
 
 Team 5 project for **AI Methods I, IAAC MaAI 2026/27**. This model learns patterns in apartment features and identifies profiles that differ from the apartments used for training. It also produces a compact numerical fingerprint that can be used to compare apartments.
 
 **Team:** Breno Sader, Diego Alpizar, Sindhuja Davuluri, Soumyajyoti Datta.
 
 **Model:** [Hugging Face repository](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings)  
-**Notebook:** [autoencoder.ipynb](https://github.com/iaac-maai/hackathon-team5-swiss-dwellings/blob/main/01_autoencoder/notebook/autoencoder.ipynb)
+**Notebook:** [autoencoder.ipynb](https://github.com/iaac-maai/hackathon_team5_swiss_dwellings/blob/main/01_autoencoder/notebook/autoencoder.ipynb)
 
 ## The autoencoder
 
@@ -36,6 +36,24 @@ Team 5 project for **AI Methods I, IAAC MaAI 2026/27**. This model learns patter
 **Output:** The ONNX model returns a reconstruction of the 24 standardized inputs and an eight-number latent fingerprint. The reconstruction error and saved threshold can be used to calculate an anomaly flag. A fingerprint can be compared with fingerprints in a reference catalog to explore similar apartments.
 
 The source dataset is **Swiss Dwellings v3.0.0** by Matthias Standfest et al. / Archilyse AG, [Zenodo DOI 10.5281/zenodo.7788422](https://doi.org/10.5281/zenodo.7788422), licensed CC BY 4.0. The training notebook aggregated residential room records into 44,195 complete apartments with at least two area records.
+
+## Training and evaluation figures
+
+**Training curves.** Training and validation losses show how the three autoencoder setups learned to reconstruct normal apartment profiles across epochs.
+
+![Training and validation loss curves for the three autoencoder setups](fig1_training_curves.png)
+
+**Anomaly scores and ROC.** The distributions and ROC curve compare reconstruction scores against the dataset's noise-rule labels, which are not independently verified ground truth.
+
+![Anomaly score distributions and ROC curve](fig2_anomaly_histogram_roc.png)
+
+**Feature breakdown and reference twins.** Reconstruction error can arise from features across several domains; the example also compares a query with filtered reference apartments.
+
+![Feature reconstruction errors and comparison with reference twins](fig3_feature_breakdown_and_quiet_twins.png)
+
+**Reconstructions.** This figure illustrates input and reconstructed features. It is from an earlier export and was not regenerated for the current model, so it should not be interpreted as a current model evaluation.
+
+![Input and reconstructed apartment features from an earlier model export](fig4_reconstructions.png)
 
 ## Run it locally
 
