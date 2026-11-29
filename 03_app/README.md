@@ -22,7 +22,7 @@ The account system does not verify email addresses and does not yet support pass
 
 ## Design comparison
 
-The original diagrams described a shared-password-only entry, an accessible history page and a React build. The implemented website uses static HTML and JavaScript, individual accounts or an optional team-password entry, and keeps prediction history inaccessible at the team's request. It offers agent and architect views over the same result rather than separate model requests. The [final diagrams](../04_final/diagrams/) need an update for the optional entry; candidate filters may return fewer than five matches.
+The original diagrams described a shared-password-only entry, an accessible history page and a React build. The implemented website uses static HTML and JavaScript, individual accounts or an optional team-password entry, and keeps prediction history inaccessible at the team's request. It offers agent and architect views over the same result rather than separate model requests. The updated [final diagrams](../04_final/diagrams/) show the optional entry; candidate filters may return fewer than five matches.
 
 ## Files
 
