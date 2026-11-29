@@ -492,7 +492,7 @@ $("apartment-form").addEventListener("submit", async event => {
   const controller = new AbortController();
   pending = controller;
   busy(true);
-  notice("Evaluating apartment profile...");
+  notice("Evaluating your apartment. If the model is waking up, this may take about a minute; we'll retry automatically.");
   try {
     const saved = await api("/api/predict", {
       method: "POST",

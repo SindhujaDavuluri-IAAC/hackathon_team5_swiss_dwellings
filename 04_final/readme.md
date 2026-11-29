@@ -17,7 +17,7 @@ The app uses Cloudflare Pages and Functions, a separate D1 account database and 
 - [User flow](diagrams/user_flow.png)
 - [Sequence](diagrams/sequence.png)
 
-These diagrams show the implemented alternative account and team-password entry. The user flow also records the current manual-retry behavior when the model server is unavailable.
+These diagrams show the implemented alternative account and team-password entry and the bounded automatic retry for transient model-server failures.
 
 ## Three statements 
 
@@ -32,7 +32,7 @@ These diagrams show the implemented alternative account and team-password entry.
 | Situation | Current behavior |
 |---|---|
 | Invalid email, weak password or wrong credentials | Registration/login shows an error; protected endpoints require a session. |
-| Model is asleep, unavailable or gives an invalid response | The API returns an error; the user can retry. The request timeout is 120 seconds. |
+| Model is asleep or temporarily unavailable | The app shows a wake-up message and retries transient connection failures, with at most six attempts within 120 seconds. It then shows an error if the service remains unavailable. |
 | Reload | The current visible result disappears. Results are saved privately but cannot be reopened in the current UI. |
 | Two analyses at once | Each successful result gets a random ID and a separate database insert. |
 | Missing or invalid measurements | Input validation rejects the request before inference. This app has no file upload. |
