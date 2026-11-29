@@ -1,8 +1,8 @@
 # Swiss Dwellings Acoustic Anomaly Detector & Quiet Twin Finder
 
-![Animated walkthrough highlighting the selected apartment, reconstruction score and quieter reference twins](04_final/proofs/readme_walkthrough.gif)
+![App analysis showing an apartment, its reconstruction score and domain breakdown, alongside quieter reference matches](04_final/proofs/readme_overview.png)
 
-*One evaluation, shown across the agent and architect views. The bubble diagrams are illustrative, not floor plans. [View a still image](04_final/proofs/readme_overview.png).*
+*One evaluation, shown across the agent and architect views. The bubble diagrams are illustrative, not floor plans.*
 
 **Explore:** [How it works](#how-it-works) · [App screenshots](#the-app-in-action) · [The model](#the-model) · [Try the app](https://team5-swiss-dwellings.pages.dev)
 
@@ -20,13 +20,7 @@ We build an end-to-end AI tool for homebuyers, architects, and real-estate analy
 
 ## The idea in one picture
 
-```mermaid
-flowchart LR
-    A["Apartment<br/>24 simulated features"] --> B["Autoencoder<br/>8-number fingerprint"]
-    B --> C["Reconstruction error<br/>score + domain breakdown"]
-    B --> D["Filter reference apartments<br/>by size and selected goals"]
-    D --> E["Rank by fingerprint<br/>up to 5 reference twins"]
-```
+![Animated diagram: 24 simulated apartment features enter an autoencoder; its reconstruction yields an anomaly score and its fingerprint helps rank filtered reference twins](04_final/proofs/readme_walkthrough.gif)
 
 The score describes how unusual the combined feature profile is relative to the model's normal training examples. Twin candidates satisfy the selected filters and are ranked using an adjusted target fingerprint; there may be fewer than five, or none.
 
