@@ -17,7 +17,7 @@ The app uses Cloudflare Pages and Functions, a separate D1 account database and 
 - [User flow](diagrams/user_flow.png)
 - [Sequence](diagrams/sequence.png)
 
-The diagrams show the earlier combined team-password and account login. They need updating to show the current alternative team-password-only entry.
+These diagrams show the implemented alternative account and team-password entry. The user flow also records the current manual-retry behavior when the model server is unavailable.
 
 ## Three statements 
 
