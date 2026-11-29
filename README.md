@@ -1,8 +1,10 @@
 # Swiss Dwellings Acoustic Anomaly Detector & Quiet Twin Finder
 
-![App analysis showing an apartment, its reconstruction score and domain breakdown, alongside quieter reference matches](04_final/proofs/readme_overview.png)
+![Animated walkthrough highlighting the selected apartment, reconstruction score and quieter reference twins](04_final/proofs/readme_walkthrough.gif)
 
-*One evaluation, shown across the agent and architect views. The bubble diagrams are illustrative, not floor plans.*
+*One evaluation, shown across the agent and architect views. The bubble diagrams are illustrative, not floor plans. [View a still image](04_final/proofs/readme_overview.png).*
+
+**Explore:** [How it works](#how-it-works) · [App screenshots](#the-app-in-action) · [The model](#the-model) · [Try the app](https://team5-swiss-dwellings.pages.dev)
 
 **Team 5:** Breno Sader, Diego Alpizar, Sindhuja Davuluri, Soumyajyoti Datta
 
@@ -27,6 +29,14 @@ flowchart LR
 ```
 
 The score describes how unusual the combined feature profile is relative to the model's normal training examples. Twin candidates satisfy the selected filters and are ranked using an adjusted target fingerprint; there may be fewer than five, or none.
+
+## How it works
+
+1. **Choose an apartment.** Log in with an account or use team access, then select a historical apartment example. You can inspect or adjust its 24 simulated measurements and choose which improvements to look for.
+2. **Evaluate its profile.** The app sends the measurements to the model server, which standardizes them using the saved training-data settings. The autoencoder reconstructs the measurements and compares its average reconstruction error with a threshold derived from normal validation apartments.
+3. **Understand the result.** The agent view shows whether the score is above the threshold and breaks the error down across acoustics, sunlight, views and layout. A flag means the overall profile is unusual to the model; it is not a diagnosis of noise or a defect.
+4. **Find reference twins.** The server filters the reference catalog for apartments with similar area and area-record count that meet the selected improvement goals. It ranks eligible candidates by distance to an adjusted eight-number fingerprint and displays up to five matches in the architect view; some searches may return none.
+5. **Save the evaluation.** Cloudflare saves successful results in D1; account data is stored in a separate database. Saved evaluation history is a backend feature and is not exposed in the website.
 
 ## The app in action
 
@@ -65,6 +75,15 @@ In the saved run, DenseAE-8 had the highest noise-rule test ROC AUC (0.7418); Co
 | Conv1DAE-8 | 0.0718 | 0.0737 | 0.6906 | 0.7726 | 0.1894 |
 
 Metrics use percentile-based noise labels and a balanced evaluation sample, not independent measurements. Anomalies in that sample can share buildings with training apartments, and the label cutoffs were calculated on the full dataset; the reported performance may therefore be optimistic. See the [model results and limitations](01_autoencoder/readme.md#results).
+
+<details>
+<summary>What do the model comparison numbers mean?</summary>
+
+- **Validation MSE:** How far the reconstructed features are from normal validation examples on average; lower is better.
+- **ROC AUC:** How well anomaly scores rank the noise-rule labels across thresholds; higher is better.
+- **Precision and recall:** At the chosen threshold, precision measures how many flags match the noise rule, while recall measures how many rule-labelled anomalies were flagged. Precision depends on the evaluation sample's class balance.
+
+</details>
 
 ### Training and evaluation visuals
 
