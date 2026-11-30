@@ -18,7 +18,7 @@ import requests
 # Resolve paths from this file, so changing the terminal's folder is harmless.
 HERE = Path(__file__).resolve().parent
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", HERE.parent / "01_autoencoder" / "model_app"))
-HF_REPO = "iaac-maai/hackathon-team5-swiss-dwellings"
+HF_REPO = "iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae"
 # Pin the verified release so later repository uploads cannot change this server.
 HF_REVISION = "1f410d690ad7e6e6d46442e856f9232183542973"
 # Refuse to pair a different remote model with this run's scaler and threshold.

@@ -146,7 +146,7 @@ Both notebooks implement ordinary HTTP: POST `/gradio_api/call/predict` with `{"
 
 ## Deploy from this team repository
 
-1. Make sure the matching ONNX is published to the existing [Hugging Face model repository](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings). Git ignores model weights, so Render obtains them from Hugging Face. Commit the config, examples, full NPZ and these Day 2 files to the team GitHub repository.
+1. Make sure the matching ONNX is published to the existing [Hugging Face model repository](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae). Git ignores model weights, so Render obtains them from Hugging Face. Commit the config, examples, full NPZ and these Day 2 files to the team GitHub repository.
 2. In Render choose **New > Blueprint**, select the existing repository, and set Blueprint Path to `02_model_server/render.yaml`. Leave Root Directory blank. This deployment reads both day folders and needs no duplicate model folder or separate server repository.
 3. Follow build and runtime logs. Settings are Python 3.12.8, build `pip install -r 02_model_server/requirements.txt`, start `python 02_model_server/app.py`, plan `free`. The app binds `0.0.0.0` and Render's `PORT`.
 4. Copy the assigned public URL from the dashboard to the top of this README and to `MODEL_URL` in both notebooks (or set the environment variable). Run `call_api.ipynb` against it and save the outputs. Do not label local outputs as online evidence.
@@ -172,8 +172,8 @@ The Day 2 server is deployed as a public Tuesday model API. Its live health and 
 - [Day 1 notebook](../01_autoencoder/notebook/autoencoder.ipynb)
 - [Exported model config](../01_autoencoder/model_app/anomaly_ae_config.json)
 - [Existing model card](../01_autoencoder/model_app/README.md)
-- [Hugging Face model](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings)
-- [Team GitHub repository](https://github.com/iaac-maai/hackathon-team5-swiss-dwellings)
+- [Hugging Face model](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae)
+- [Team GitHub repository](https://github.com/iaac-maai/hackathon_team5_swiss_dwellings)
 - [Render Blueprint reference](https://render.com/docs/blueprint-spec)
 
 **AI use:** Codex reviewed the updated artifacts and course Tuesday instructions and adapted the course Tuesday sections into `02_development.ipynb`, updated the existing server/caller files, and ran local checks. The empty `02_development,ipynb` file was renamed to a valid `.ipynb` extension. The team reviews the code, confirms live Render calls, and supplies the public URL. No additional submission folders were created.

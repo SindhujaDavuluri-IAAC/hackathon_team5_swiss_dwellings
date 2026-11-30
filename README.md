@@ -105,7 +105,7 @@ Metrics use percentile-based noise labels and a balanced evaluation sample, not 
 |---|---|---|
 | **Monday — Autoencoder** | `01_autoencoder/` | [`01_autoencoder/readme.md`](01_autoencoder/readme.md) |
 | **Monday — Notebook** | `01_autoencoder/notebook/autoencoder.ipynb` | [`autoencoder.ipynb`](01_autoencoder/notebook/autoencoder.ipynb) |
-| **Hugging Face Model** | `iaac-maai/hackathon-team5-swiss-dwellings` | [https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings) |
+| **Hugging Face Model** | `iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae` | [https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae) |
 | **Tuesday - Model Server** | `02_model_server/` | [Server and API](02_model_server/readme.md) / [Live Render service](https://hackathon-team5-swiss-dwellings.onrender.com) |
 | **Wednesday - Web App** | `03_app/` | [Cloudflare app and setup](03_app/README.md) / [Live Pages site](https://team5-swiss-dwellings.pages.dev) |
 | **Thursday — Final Submission** | `04_final/` | [Final submission and diagrams](04_final/readme.md) |

@@ -7,7 +7,7 @@
 
 ## 1. What Did NOT Change (Zero Breaking Changes)
 
-- **Trained Model Weights & Config Are Untouched:** `anomaly_ae.onnx`, `anomaly_ae.pt`, and `anomaly_ae_config.json` (`threshold = 0.179895`, `test_roc_auc = 0.7418`) were **not** retrained or modified. They remain 100% identical to what is published on Hugging Face (`iaac-maai/hackathon-team5-swiss-dwellings`).
+- **Trained Model Weights & Config Are Untouched:** `anomaly_ae.onnx`, `anomaly_ae.pt`, and `anomaly_ae_config.json` (`threshold = 0.179895`, `test_roc_auc = 0.7418`) were **not** retrained or modified. They remain 100% identical to what is published on Hugging Face (`iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae`).
 - **Existing READMEs & Figures 1, 2, 4 Are Untouched:** `README.md`, `01_autoencoder/readme.md`, `01_autoencoder/model_app/README.md`, `fig1_training_curves.png`, `fig2_anomaly_histogram_roc.png`, and `fig4_reconstructions.png` are unchanged.
 
 ---

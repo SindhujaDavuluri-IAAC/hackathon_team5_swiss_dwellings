@@ -2,7 +2,7 @@
 
 **Team 5:** Breno Sader, Diego Alpizar, Sindhuja Davuluri and Soumyajyoti Datta.
 
-[Live app](https://team5-swiss-dwellings.pages.dev) · [Render model server](https://hackathon-team5-swiss-dwellings.onrender.com) · [Model card](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings) · [Final submission](../04_final/readme.md)
+[Live app](https://team5-swiss-dwellings.pages.dev) · [Render model server](https://hackathon-team5-swiss-dwellings.onrender.com) · [Model card](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae) · [Final submission](../04_final/readme.md)
 
 ## Using the app
 
