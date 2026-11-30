@@ -86,7 +86,7 @@ catalog includes training and evaluation apartments. See the model card for deta
 
 ## Links
 
-- [Published model and model card](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings)
+- [Published model and model card](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae)
 - [Model card](model_app/README.md)
 - [Training notebook](notebook/autoencoder.ipynb)
 - [Pinned training requirements](requirements.txt)
@@ -95,5 +95,5 @@ catalog includes training and evaluation apartments. See the model card for deta
 - [Full apartment reference catalog](model_app/full_apartments_catalog.npz)
 - [Day 2 model server and API instructions](../02_model_server/readme.md)
 - [Additional result figures](figures/)
-- [Team GitHub repository](https://github.com/iaac-maai/hackathon-team5-swiss-dwellings)
+- [Team GitHub repository](https://github.com/iaac-maai/hackathon_team5_swiss_dwellings)
 - [Project overview and AI usage disclosure](../README.md)

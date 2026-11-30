@@ -15,7 +15,9 @@ Team 5 project for **AI Methods I, IAAC MaAI 2026/27**. This model learns patter
 
 **Team:** Breno Sader, Diego Alpizar, Sindhuja Davuluri, Soumyajyoti Datta.
 
-**Model:** [Hugging Face repository](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings)  
+**Model:** [Hugging Face repository](https://huggingface.co/iaac-maai/hackathon-team5-swiss-dwellings-quiet-twin-finder-ae)
+
+**GitLink** [Git_Repository](https://github.com/iaac-maai/hackathon_team5_swiss_dwellings)
 **Notebook:** [autoencoder.ipynb](https://github.com/iaac-maai/hackathon_team5_swiss_dwellings/blob/main/01_autoencoder/notebook/autoencoder.ipynb)
 
 ## The autoencoder
